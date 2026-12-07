@@ -1,0 +1,964 @@
+
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#25151d">
+<title>Our Christmas Story ❤️</title>
+
+<style>
+:root{
+ --bg:#1c1219;
+ --bg2:#301820;
+ --red:#963b49;
+ --red2:#c45c68;
+ --green:#214332;
+ --gold:#e8c47e;
+ --gold2:#f8e6b7;
+ --cream:#fff6e9;
+ --muted:#c9b9b5;
+ --card:rgba(255,245,230,.065);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ color:var(--cream);
+ background:
+ radial-gradient(ellipse at 50% 0%,#63303a 0%,transparent 55%),
+ radial-gradient(ellipse at 100% 80%,#183b2c 0%,transparent 45%),
+ linear-gradient(145deg,#21131b,#101b16);
+ overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+#snow,#confetti{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:100;
+}
+#confetti{z-index:101}
+.wrap{width:min(100%,520px);margin:auto;padding:16px;position:relative;z-index:2}
+.hidden{display:none!important}
+.card{
+ background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+ border:1px solid rgba(232,196,126,.3);
+ border-radius:22px;
+ padding:22px;
+ margin-bottom:17px;
+ box-shadow:0 12px 35px rgba(0,0,0,.24);
+ backdrop-filter:blur(12px);
+}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
+h1{
+ text-align:center;
+ color:var(--gold2);
+ font-size:clamp(27px,7vw,37px);
+ margin:0 0 10px;
+}
+h2{text-align:center;color:var(--gold);font-size:23px;margin:0 0 12px}
+h3{color:var(--gold2);font-size:19px}
+p{color:#e6dcd7;line-height:1.55;text-align:center}
+.small{font-size:13px;color:var(--muted)}
+.gold{color:var(--gold)}
+.center{text-align:center}
+.eyebrow{
+ text-transform:uppercase;letter-spacing:3px;
+ font-size:10px;color:var(--gold);text-align:center;
+ margin-bottom:9px;
+}
+.btn{
+ border:1px solid rgba(255,255,255,.2);
+ border-radius:13px;
+ padding:14px 18px;
+ width:100%;
+ color:white;
+ font-weight:700;
+ background:linear-gradient(135deg,#bd5965,#812e3c);
+ box-shadow:0 5px 20px rgba(150,59,73,.3);
+ transition:transform .2s,filter .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.green{background:linear-gradient(135deg,#34744e,#1b4930)}
+.btn.goldbtn{background:linear-gradient(135deg,#c59b50,#886126);color:#251a12}
+.btn.secondary{background:rgba(255,255,255,.08);box-shadow:none}
+input{
+ width:100%;padding:15px;border-radius:12px;
+ background:#171b17;border:1px solid var(--gold);
+ color:white;text-align:center;font-size:19px;
+ letter-spacing:5px;margin:12px 0;
+}
+.divider{height:1px;background:rgba(232,196,126,.2);margin:18px 0}
+#login{margin-top:13vh;text-align:center}
+.gift{
+ font-size:72px;display:inline-block;
+ filter:drop-shadow(0 0 15px #e8c47e);
+ animation:giftFloat 2.5s ease-in-out infinite;
+}
+@keyframes giftFloat{50%{transform:translateY(-12px) rotate(4deg)}}
+@keyframes pulse{50%{transform:scale(1.07);filter:brightness(1.35)}}
+@keyframes sparkle{50%{opacity:.35;transform:scale(.6) rotate(40deg)}}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes floatHeart{to{transform:translateY(-120vh) rotate(40deg);opacity:0}}
+@keyframes glow{50%{box-shadow:0 0 25px rgba(232,196,126,.5)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fade{animation:fadeIn .6s ease both}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sound{width:auto;padding:9px 13px;font-size:13px}
+.progress{
+ height:9px;background:rgba(255,255,255,.1);
+ border-radius:20px;overflow:hidden;margin:10px 0;
+}
+#progressbar{
+ height:100%;width:0%;
+ background:linear-gradient(90deg,#bd5965,#e8c47e);
+ border-radius:20px;transition:width .7s;
+}
+.stats{display:flex;justify-content:space-between;color:var(--gold);font-size:12px}
+.chapter-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.chip{
+ border:1px solid rgba(232,196,126,.3);
+ border-radius:12px;background:rgba(0,0,0,.2);
+ color:#e7d8c8;padding:11px 4px;font-size:12px;
+}
+.chip.active{background:#69404a;border-color:var(--gold);color:white}
+.chip.done{background:#234d36;border-color:#76b98a}
+.chip:disabled{opacity:.35}
+.chapter{animation:fadeIn .6s ease}
+.mission{
+ background:rgba(0,0,0,.2);border:1px dashed rgba(232,196,126,.4);
+ border-radius:16px;padding:17px;margin-top:15px;
+}
+.objects{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px;
+}
+.object{
+ aspect-ratio:1;border:1px solid rgba(232,196,126,.3);
+ background:linear-gradient(145deg,#344d3a,#1a2c22);
+ border-radius:14px;font-size:28px;
+ display:flex;align-items:center;justify-content:center;
+ transition:.2s;position:relative;
+}
+.object:active{transform:scale(.9)}
+.object.wrong{animation:shake .3s;background:#71313a}
+.object.found{background:#6b5630;border-color:var(--gold);animation:pop .4s}
+.object.found:after{content:"✓";position:absolute;top:3px;right:6px;color:#fff;font-size:12px}
+.memory{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0;
+}
+.mem{
+ aspect-ratio:1;border-radius:13px;border:1px solid var(--gold);
+ background:linear-gradient(135deg,#a63d49,#642630);
+ color:white;font-size:27px;
+ transition:transform .3s,background .3s;
+}
+.mem.open,.mem.matched{background:#254b35;transform:rotateY(180deg)}
+.mem.matched{border-color:#86d99e;opacity:.8}
+.answer{
+ display:block;width:100%;text-align:left;
+ background:rgba(232,196,126,.1);border:1px solid rgba(232,196,126,.3);
+ padding:14px;border-radius:12px;color:white;margin:9px 0;
+ transition:.2s;
+}
+.answer.correct{background:#24643e;border-color:#80db9b}
+.answer.incorrect{background:#792f38;border-color:#d97878;animation:shake .3s}
+.answer:disabled{cursor:default}
+.note{
+ border-radius:13px;padding:13px;text-align:center;
+ color:var(--gold2);background:rgba(0,0,0,.2);
+ margin:12px 0;min-height:44px;
+}
+.collect{
+ display:flex;justify-content:center;gap:14px;
+ font-size:26px;margin:15px 0;
+}
+.collect span{opacity:.2;transition:.3s}
+.collect span.got{opacity:1;animation:pop .5s}
+.wheel-wrap{width:250px;height:250px;max-width:80vw;max-height:80vw;margin:22px auto;position:relative}
+.pointer{position:absolute;top:-15px;left:50%;transform:translateX(-50%);z-index:2;font-size:28px}
+#wheel{
+ width:100%;height:100%;border-radius:50%;
+ border:5px solid var(--gold);transition:transform 4s cubic-bezier(.15,.7,.12,1);
+ box-shadow:0 0 25px #c59b5055;
+}
+.scratch{
+ position:relative;height:130px;border-radius:14px;overflow:hidden;
+ border:2px solid var(--gold);touch-action:none;
+}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.scratchPrize{
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;padding:12px;
+ color:var(--gold2);font-weight:bold;
+}
+.envelope{
+ border:1px solid rgba(232,196,126,.5);
+ border-radius:14px;padding:17px;margin:12px 0;
+ background:linear-gradient(135deg,#743440,#42232b);
+ text-align:center;cursor:pointer;transition:.3s;
+}
+.envelope:active{transform:scale(.98)}
+.envelope.open{background:linear-gradient(135deg,#264d36,#1b3225)}
+.envelope .letter{display:none;padding-top:13px;border-top:1px solid #ffffff33;margin-top:12px;color:#fff2df;line-height:1.5}
+.envelope.open .letter{display:block;animation:fadeIn .5s}
+.lovebox{
+ background:rgba(0,0,0,.2);padding:22px;border-radius:15px;
+ min-height:90px;display:flex;align-items:center;justify-content:center;
+ color:var(--gold2);font-family:Georgia,serif;font-style:italic;
+ text-align:center;font-size:18px;margin:15px 0;
+}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:15px 0}
+.timebox{background:#151e18;border:1px solid #8e744b;border-radius:12px;padding:10px 2px;text-align:center}
+.timebox b{display:block;font-size:22px;color:var(--gold)}
+.timebox small{font-size:9px;color:var(--muted);text-transform:uppercase}
+.modal{
+ position:fixed;inset:0;background:#100d0de8;z-index:200;
+ display:flex;align-items:center;justify-content:center;padding:22px;
+}
+.modalbox{
+ width:min(100%,390px);background:linear-gradient(145deg,#49303a,#203d2d);
+ border:1px solid var(--gold);border-radius:23px;padding:30px;text-align:center;
+ animation:pop .5s;
+}
+.modalbox .big{font-size:58px}
+.float-heart{position:fixed;bottom:-40px;z-index:102;pointer-events:none;animation:floatHeart 4s linear forwards}
+.footer{text-align:center;color:#aa9990;font-size:11px;padding:20px}
+</style>
+</head>
+
+<body>
+<canvas id="snow"></canvas>
+<canvas id="confetti"></canvas>
+
+<div class="wrap">
+
+<!-- LOGIN -->
+<section id="login" class="card">
+ <div class="eyebrow">A little Christmas surprise</div>
+ <div class="gift">🎁</div>
+ <h1>Glædelig jul ❤️</h1>
+ <p>Jeg har lavet noget helt særligt til dig.<br>
+ Der gemmer sig små overraskelser, minder og kærlighed rundt omkring.</p>
+ <p class="gold small">Indtast din hemmelige kode for at begynde</p>
+ <input id="pass" type="password" inputmode="numeric" placeholder="••••••" maxlength="6">
+ <button class="btn" onclick="unlock()">Åbn din julegave ✨</button>
+ <p id="loginError" class="small hidden" style="color:#ff9999">Hmm... prøv igen ❤️</p>
+ <div class="divider"></div>
+ <p class="small">Made with love, just for you.</p>
+</section>
+
+<!-- MAIN -->
+<main id="app" class="hidden">
+
+ <section class="card">
+  <div class="topline">
+   <span class="eyebrow" style="margin:0">Our Christmas Story</span>
+   <button class="btn secondary sound" id="soundBtn" onclick="toggleSound()">🔇 Lyd fra</button>
+  </div>
+  <h1>Glædelig jul ❤️</h1>
+  <p>En lille verden fyldt med vores minder, kærlighed og hemmeligheder.</p>
+  <div class="eyebrow">Næste eventyr begynder om</div>
+  <div class="countdown">
+   <div class="timebox"><b id="days">0</b><small>Dage</small></div>
+   <div class="timebox"><b id="hours">0</b><small>Timer</small></div>
+   <div class="timebox"><b id="minutes">0</b><small>Minutter</small></div>
+   <div class="timebox"><b id="seconds">0</b><small>Sekunder</small></div>
+  </div>
+  <div class="divider"></div>
+  <div class="stats"><span>Din julemission</span><span id="percent">0% gennemført</span></div>
+  <div class="progress"><div id="progressbar"></div></div>
+  <div class="stats"><span id="starsText">⭐ 0 / 6 stjerner</span><span id="chapterText">Kapitel 1 af 6</span></div>
+ </section>
+
+ <div class="chapter-nav" id="navigation"></div>
+
+ <!-- CHAPTER 1 -->
+ <section class="card chapter" id="chapter1">
+  <div class="eyebrow">Kapitel 1 · Begyndelsen</div>
+  <h2>🔑 Den fortryllede begyndelse</h2>
+  <p>Velkommen til din lille julemission. Før du kan komme videre, skal du finde den genstand, der kan åbne alle låste døre.</p>
+  <div class="mission">
+   <p class="gold">Din første ledetråd:</p>
+   <h3 class="center">"Jeg har tænder, men kan ikke bide. Jeg åbner noget, men er ingen dør."</h3>
+   <p class="small">Tryk på den rigtige genstand blandt alle tingene.</p>
+  </div>
+  <div class="objects" id="firstObjects"></div>
+  <div class="note" id="firstFeedback">Find den gyldne nøgle... 🔍</div>
+ </section>
+
+ <!-- CHAPTER 2 -->
+ <section class="card chapter hidden" id="chapter2">
+  <div class="eyebrow">Kapitel 2 · Juleværkstedet</div>
+  <h2>🎁 De forsvundne julepar</h2>
+  <p>Julemanden har blandet alle sine magiske symboler sammen. Kan du finde de 6 matchende par?</p>
+  <div class="stats"><span>Forsøg: <b id="attempts">0</b></span><span>Fundet: <b id="matches">0 / 6</b></span></div>
+  <div class="memory" id="memory"></div>
+  <div class="note" id="memoryFeedback">Find alle 6 par for at fortsætte!</div>
+ </section>
+
+ <!-- CHAPTER 3 -->
+ <section class="card chapter hidden" id="chapter3">
+  <div class="eyebrow">Kapitel 3 · Os to</div>
+  <h2>❤️ Hvor godt kender du os?</h2>
+  <p>Nu skal vi se, hvor godt du kan huske vores små øjeblikke. Du skal svare rigtigt på mindst 3 ud af 4 spørgsmål.</p>
+  <div class="stats"><span>Spørgsmål <b id="qNumber">1</b> / 4</span><span>Point <b id="qScore">0</b></span></div>
+  <div class="mission">
+   <h3 id="question">Hvor mødte vi hinanden første gang?</h3>
+   <div id="answers"></div>
+  </div>
+  <div class="note" id="quizFeedback">Held og lykke, min skat ❤️</div>
+  <button class="btn hidden" id="nextQuestion" onclick="nextQ()">Næste spørgsmål →</button>
+  <button class="btn green hidden" id="retryQuiz" onclick="resetQuiz()">Prøv quizzen igen ❤️</button>
+ </section>
+
+ <!-- CHAPTER 4 -->
+ <section class="card chapter hidden" id="chapter4">
+  <div class="eyebrow">Kapitel 4 · Den store mission</div>
+  <h2>✨ De tre magiske symboler</h2>
+  <p>Tre magiske symboler er blevet gemt i juleværkstedet. Find dem alle for at åbne den næste hemmelighed.</p>
+  <div class="collect">
+   <span id="symbol0">🔔</span><span id="symbol1">⭐</span><span id="symbol2">❤️</span>
+  </div>
+  <div class="mission">
+   <p class="gold">Ledetråd 1</p>
+   <p>Jeg fortæller, at nogen kommer. Min lyd fylder julen.</p>
+   <div class="objects" id="huntObjects"></div>
+  </div>
+  <div class="note" id="huntFeedback">Find klokken, stjernen og hjertet. 🔍</div>
+ </section>
+
+ <!-- CHAPTER 5 -->
+ <section class="card chapter hidden" id="chapter5">
+  <div class="eyebrow">Kapitel 5 · Forkælelse</div>
+  <h2>🎡 Lykken er på din side</h2>
+  <p>Nu er det tid til lidt forkælelse. Drej hjulet og se, hvad du vinder!</p>
+  <div class="wheel-wrap">
+   <div class="pointer">🔻</div>
+   <canvas id="wheel" width="300" height="300"></canvas>
+  </div>
+  <button class="btn" id="spinBtn" onclick="spin()">Drej lykkehjulet ✨</button>
+  <div class="note" id="wheelResult">Må lykken være med dig! ❤️</div>
+  <div class="divider"></div>
+  <h2>🪙 Dit hemmelige skrabelod</h2>
+  <p>Skrab guldfeltet med fingeren for at afsløre din ekstra præmie.</p>
+  <div class="scratch">
+   <div class="scratchPrize">
+    <div style="font-size:29px">🎉❤️</div>
+    <strong>TILLYKKE!</strong>
+    <span class="small" style="color:white">Du har vundet 15 min hovedbunds- og ansigtsmassage ❤️</span>
+   </div>
+   <canvas id="scratchCanvas"></canvas>
+  </div>
+  <div class="note" id="scratchFeedback">Skrab mindst 40% for at afsløre præmien!</div>
+ </section>
+
+ <!-- CHAPTER 6 -->
+ <section class="card chapter hidden" id="chapter6">
+  <div class="eyebrow">Kapitel 6 · Kærlighedens skatkammer</div>
+  <h2>💌 Små beskeder fra mig</h2>
+  <p>Du er nået hele vejen hertil. Men der er stadig nogle små hemmeligheder, du skal åbne.</p>
+  <div id="envelopes"></div>
+  <div class="divider"></div>
+  <h2>❤️ Derfor elsker jeg dig</h2>
+  <div class="lovebox" id="loveBox">Tryk på knappen og få en lille påmindelse om, hvorfor du er så særlig for mig.</div>
+  <button class="btn green" onclick="nextLove()">Vis en ny grund ❤️</button>
+  <p class="small">Du skal åbne alle kuverterne for at gennemføre kapitlet.</p>
+ </section>
+
+ <section class="card hidden" id="finalCard">
+  <div class="eyebrow">The end · But not our story</div>
+  <div class="center" style="font-size:70px;animation:pulse 2s infinite">❤️</div>
+  <h1>Du klarede det!</h1>
+  <p>Du har fundet alle hemmelighederne, løst alle opgaverne og gennemført min lille julemission.</p>
+  <p class="gold" style="font-family:Georgia,serif;font-size:21px">Men den bedste gave er stadig dig.</p>
+  <div class="divider"></div>
+  <p>Tak fordi du er dig. Tak for alle vores grin, kram, små eventyr og alle de øjeblikke, vi har sammen.</p>
+  <h2>Jeg elsker dig ❤️</h2>
+  <div class="center" style="font-size:32px">🎄 ✨ 💕 ✨ 🎄</div>
+  <button class="btn goldbtn" onclick="celebrate()">Fejr vores lille eventyr 🎉</button>
+ </section>
+
+ <div class="footer">Made with love, just for you. ❤️</div>
+</main>
+</div>
+
+<div id="modal" class="modal hidden">
+ <div class="modalbox">
+  <div class="big" id="modalIcon">🎉</div>
+  <h2 id="modalTitle">Kapitel låst op!</h2>
+  <p id="modalText">Du har klaret det!</p>
+  <button class="btn goldbtn" onclick="closeModal()">Fortsæt ✨</button>
+ </div>
+</div>
+
+<script>
+/* -------------------------
+   GEMTE FREMSKRIDT
+------------------------- */
+const KEY="christmasLoveGame_v2";
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let state={
+ unlocked:saved.unlocked||1,
+ completed:saved.completed||[],
+ stars:saved.stars||[],
+ wheelDone:saved.wheelDone||false,
+ scratchDone:saved.scratchDone||false,
+ envelopes:saved.envelopes||[]
+};
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(state));
+ updateProgress();
+}
+function completeChapter(n){
+ if(state.completed.includes(n))return;
+ state.completed.push(n);
+ if(n<6)state.unlocked=Math.max(state.unlocked,n+1);
+ if(!state.stars.includes(n))state.stars.push(n);
+ save();
+ confettiBurst(130);
+ playTone(660);
+ showModal("⭐","Kapitel gennemført!",n===6?"Du har gennemført hele juleeventyret!":"Du har fundet en stjerne og låst næste kapitel op ❤️");
+ renderNav();
+ if(n===6){
+  setTimeout(()=>{
+   document.getElementById("finalCard").classList.remove("hidden");
+   document.getElementById("finalCard").scrollIntoView({behavior:"smooth"});
+   confettiBurst(250);
+  },500);
+ }
+}
+function updateProgress(){
+ let done=state.completed.length;
+ let pct=Math.round(done/6*100);
+ document.getElementById("progressbar").style.width=pct+"%";
+ document.getElementById("percent").innerText=pct+"% gennemført";
+ document.getElementById("starsText").innerText="⭐ "+state.stars.length+" / 6 stjerner";
+ document.getElementById("chapterText").innerText="Kapitel "+Math.min(state.unlocked,6)+" af 6";
+}
+function renderNav(){
+ const nav=document.getElementById("navigation");
+ nav.innerHTML="";
+ const names=["🔑 Start","🎁 Spil","❤️ Os","✨ Mission","🎡 Gaver","💌 Kærlighed"];
+ names.forEach((name,i)=>{
+  let n=i+1;
+  let b=document.createElement("button");
+  b.className="chip"+(state.completed.includes(n)?" done":"")+(n===state.unlocked?" active":"");
+  b.textContent=(n>state.unlocked?"🔒 ":state.completed.includes(n)?"✓ ":"")+name;
+  b.disabled=n>state.unlocked;
+  b.onclick=()=>showChapter(n);
+  nav.appendChild(b);
+ });
+ updateProgress();
+}
+function showChapter(n){
+ if(n>state.unlocked)return;
+ document.querySelectorAll(".chapter").forEach(el=>el.classList.add("hidden"));
+ document.getElementById("chapter"+n).classList.remove("hidden");
+ renderNav();
+ document.getElementById("chapter"+n).scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showModal(icon,title,message){
+ document.getElementById("modalIcon").textContent=icon;
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalText").textContent=message;
+ document.getElementById("modal").classList.remove("hidden");
+}
+function closeModal(){
+ document.getElementById("modal").classList.add("hidden");
+ let next=Math.min(state.unlocked,6);
+ showChapter(next);
+}
+
+/* -------------------------
+   KODELÅS
+------------------------- */
+function unlock(){
+ if(document.getElementById("pass").value.trim()==="030623"){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  start();
+ }else{
+  document.getElementById("loginError").classList.remove("hidden");
+  document.getElementById("pass").classList.add("wrong");
+  playTone(180);
+ }
+}
+document.getElementById("pass").addEventListener("keydown",e=>{
+ if(e.key==="Enter")unlock();
+});
+
+/* -------------------------
+   START
+------------------------- */
+function start(){
+ renderNav();
+ showChapter(state.unlocked);
+ createFirstObjects();
+ createMemory();
+ createQuiz();
+ createHunt();
+ createEnvelopes();
+ drawWheel();
+ setupScratch();
+ updateCountdown();
+ setInterval(updateCountdown,1000);
+ if(state.completed.includes(5)){
+  document.getElementById("spinBtn").disabled=true;
+  document.getElementById("wheelResult").textContent="Du har allerede drejet hjulet! 🎉";
+ }
+ if(state.wheelDone&&state.scratchDone&&!state.completed.includes(5)){
+  completeChapter(5);
+ }
+ state.envelopes.forEach(i=>openEnvelope(i,false));
+ if(state.completed.includes(6)){
+  document.getElementById("finalCard").classList.remove("hidden");
+ }
+}
+
+/* -------------------------
+   KAPITEL 1: FIND NØGLEN
+------------------------- */
+function createFirstObjects(){
+ const grid=document.getElementById("firstObjects");
+ if(grid.dataset.ready)return;
+ grid.dataset.ready="1";
+ const things=["🎄","🧦","🕯️","🎀","🍪","❄️","🔔","🧸","🗝️","🎅","⭐","🍬"];
+ things.sort(()=>Math.random()-.5);
+ things.forEach(item=>{
+  let b=document.createElement("button");
+  b.className="object";
+  b.textContent=item;
+  b.onclick=()=>{
+   if(b.classList.contains("found"))return;
+   if(item==="🗝️"){
+    b.classList.add("found");
+    document.getElementById("firstFeedback").textContent="Du fandt nøglen! Du er officielt i gang ❤️";
+    hearts();
+    completeChapter(1);
+   }else{
+    b.classList.add("wrong");
+    document.getElementById("firstFeedback").textContent="Ikke helt... prøv en anden genstand 😉";
+    playTone(200);
+    setTimeout(()=>b.classList.remove("wrong"),500);
+   }
+  };
+  grid.appendChild(b);
+ });
+}
+
+/* -------------------------
+   KAPITEL 2: VENDESPIL
+------------------------- */
+let memOpen=[],memMatches=0,memAttempts=0,memLock=false;
+function createMemory(){
+ const grid=document.getElementById("memory");
+ if(grid.dataset.ready)return;
+ grid.dataset.ready="1";
+ const icons=["❤️","✈️","🍦","🛁","💆","🎄"];
+ [...icons,...icons].sort(()=>Math.random()-.5).forEach(icon=>{
+  let b=document.createElement("button");
+  b.className="mem";
+  b.textContent="🎁";
+  b.dataset.icon=icon;
+  b.onclick=()=>flipCard(b);
+  grid.appendChild(b);
+ });
+}
+function flipCard(b){
+ if(memLock||b.classList.contains("open")||b.classList.contains("matched"))return;
+ b.classList.add("open");b.textContent=b.dataset.icon;
+ memOpen.push(b);
+ if(memOpen.length===2){
+  memAttempts++;
+  document.getElementById("attempts").textContent=memAttempts;
+  memLock=true;
+  if(memOpen[0].dataset.icon===memOpen[1].dataset.icon){
+   memOpen.forEach(c=>c.classList.add("matched"));
+   memMatches++;
+   document.getElementById("matches").textContent=memMatches+" / 6";
+   document.getElementById("memoryFeedback").textContent="Et match! Godt gået ❤️";
+   confettiBurst(35);playTone(550);
+   memOpen=[];memLock=false;
+   if(memMatches===6){
+    document.getElementById("memoryFeedback").textContent="Alle par fundet! Du er fantastisk! 🎉";
+    completeChapter(2);
+   }
+  }else{
+   document.getElementById("memoryFeedback").textContent="Ikke et match – prøv igen!";
+   playTone(200);
+   setTimeout(()=>{
+    memOpen.forEach(c=>{c.classList.remove("open");c.textContent="🎁"});
+    memOpen=[];memLock=false;
+   },850);
+  }
+ }
+}
+
+/* -------------------------
+   KAPITEL 3: QUIZ
+------------------------- */
+const questions=[
+ {q:"Hvor mødte vi hinanden første gang?",a:"Hovedbanegården",o:["Hovedbanegården","Rødovrecenteret","Poke ball","En biograf"]},
+ {q:"Hvem er bedst til at give massage?",a:"Dig (selvfølgelig)",o:["Dig (selvfølgelig)","Mig","Sofie","Ingen af os"]},
+ {q:"Hvad er min yndlingsdessert?",a:"Is",o:["Is","Kage","Pudding","Pandekager"]},
+ {q:"Hvad er et af mine yndlingsminder med dig?",a:"Vores middagslure",o:["Vores middagslure","At handle ind","At gøre rent","At stå tidligt op"]}
+];
+let qi=0,qscore=0,qanswered=false;
+function createQuiz(){renderQuestion()}
+function renderQuestion(){
+ const q=questions[qi];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("qNumber").textContent=qi+1;
+ document.getElementById("qScore").textContent=qscore;
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("quizFeedback").textContent="Vælg dit svar ❤️";
+ document.getElementById("nextQuestion").classList.add("hidden");
+ document.getElementById("retryQuiz").classList.add("hidden");
+ qanswered=false;
+ [...q.o].sort(()=>Math.random()-.5).forEach(option=>{
+  let b=document.createElement("button");
+  b.className="answer";b.textContent=option;
+  b.onclick=()=>answerQuestion(b,option,q.a);
+  document.getElementById("answers").appendChild(b);
+ });
+}
+function answerQuestion(btn,choice,correct){
+ if(qanswered)return;
+ qanswered=true;
+ document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+ if(choice===correct){
+  qscore++;btn.classList.add("correct");
+  document.getElementById("quizFeedback").textContent="Rigtigt! Du kender mig virkelig godt ❤️";
+  confettiBurst(75);hearts();playTone(650);
+ }else{
+  btn.classList.add("incorrect");
+  document.querySelectorAll(".answer").forEach(b=>{if(b.textContent===correct)b.classList.add("correct")});
+  document.getElementById("quizFeedback").textContent="Ikke helt! Det rigtige svar var: "+correct+" ❤️";
+  playTone(200);
+ }
+ document.getElementById("qScore").textContent=qscore;
+ if(qi<questions.length-1){
+  document.getElementById("nextQuestion").classList.remove("hidden");
+ }else if(qscore>=3){
+  setTimeout(()=>completeChapter(3),800);
+  document.getElementById("quizFeedback").textContent="Du fik "+qscore+" ud af 4! Du kender os godt! 🎉";
+ }else{
+  document.getElementById("retryQuiz").classList.remove("hidden");
+  document.getElementById("quizFeedback").textContent="Du fik "+qscore+" ud af 4. Prøv igen – du kan godt! ❤️";
+ }
+}
+function nextQ(){qi++;renderQuestion()}
+function resetQuiz(){qi=0;qscore=0;renderQuestion()}
+
+/* -------------------------
+   KAPITEL 4: SKJULTE SYMBOLER
+------------------------- */
+const targets=["🔔","⭐","❤️"];
+let foundTargets=[];
+function createHunt(){
+ const grid=document.getElementById("huntObjects");
+ if(grid.dataset.ready)return;
+ grid.dataset.ready="1";
+ const things=["🎄","🍪","🎀","🕯️","🎅","❄️","🔔","🎁","⭐","🧸","❤️","🍬","🦌","☃️","🌟","🧦"];
+ things.sort(()=>Math.random()-.5);
+ things.forEach(item=>{
+  let b=document.createElement("button");
+  b.className="object";b.textContent=item;
+  b.onclick=()=>{
+   if(b.classList.contains("found"))return;
+   if(targets.includes(item)&&!foundTargets.includes(item)){
+    foundTargets.push(item);b.classList.add("found");
+    let idx=targets.indexOf(item);
+    document.getElementById("symbol"+idx).classList.add("got");
+    document.getElementById("huntFeedback").textContent="Du fandt "+item+"! Find de andre symboler.";
+    confettiBurst(35);playTone(580);
+    if(foundTargets.length===3){
+     document.getElementById("huntFeedback").textContent="Alle tre symboler er fundet! Magien er din! ✨";
+     completeChapter(4);
+    }
+   }else{
+    b.classList.add("wrong");
+    document.getElementById("huntFeedback").textContent="Det er et falsk spor! Prøv igen.";
+    setTimeout(()=>b.classList.remove("wrong"),500);
+    playTone(200);
+   }
+  };
+  grid.appendChild(b);
+ });
+}
+
+/* -------------------------
+   KAPITEL 5: LYKKEHJUL
+------------------------- */
+const prizes=[
+ "10 min massage 💆‍♂️",
+ "Valgfri middag 🍽️",
+ "Is-date 🍦",
+ "Filmaften 🎬",
+ "Morgenmad i sengen 🥐",
+ "Kram & kys ❤️"
+];
+let wheelDeg=0;
+function drawWheel(){
+ const c=document.getElementById("wheel"),ctx=c.getContext("2d");
+ const colors=["#9c3947","#245039","#c69a4c","#742d3c","#326447","#a97a36"];
+ const cx=150,cy=150,r=145;
+ prizes.forEach((p,i)=>{
+  let a=-Math.PI/2+i*Math.PI/3;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a,a+Math.PI/3);ctx.closePath();
+  ctx.fillStyle=colors[i];ctx.fill();
+  ctx.strokeStyle="#f1d69b";ctx.lineWidth=2;ctx.stroke();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(a+Math.PI/6);
+  ctx.fillStyle="#fff";ctx.font="bold 12px sans-serif";
+  ctx.textAlign="center";ctx.fillText(p,88,4,85);ctx.restore();
+ });
+}
+function spin(){
+ if(state.wheelDone)return;
+ const idx=Math.floor(Math.random()*prizes.length);
+ const target=(330-idx*60+360*5);
+ wheelDeg+=target;
+ const wheel=document.getElementById("wheel");
+ wheel.style.transform="rotate("+wheelDeg+"deg)";
+ document.getElementById("spinBtn").disabled=true;
+ document.getElementById("wheelResult").textContent="Hjulet drejer... ✨";
+ setTimeout(()=>{
+  document.getElementById("wheelResult").textContent="🎉 Du vandt: "+prizes[idx]+"!";
+  state.wheelDone=true;save();confettiBurst(110);hearts();playTone(720);
+  checkChapter5();
+ },4200);
+}
+
+/* -------------------------
+   SKRABELOD
+------------------------- */
+let scratchReady=false,scratching=false;
+function setupScratch(){
+ if(scratchReady)return;
+ scratchReady=true;
+ const c=document.getElementById("scratchCanvas");
+ const box=c.parentElement;
+ c.width=box.clientWidth*2;c.height=box.clientHeight*2;
+ let ctx=c.getContext("2d");
+ ctx.scale(2,2);
+ let w=box.clientWidth,h=box.clientHeight;
+ let g=ctx.createLinearGradient(0,0,w,h);
+ g.addColorStop(0,"#f1d58f");g.addColorStop(.5,"#a97d31");g.addColorStop(1,"#e8c47e");
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle="#49331b";ctx.font="bold 15px sans-serif";ctx.textAlign="center";
+ ctx.fillText("✨ SKRAB HER ✨",w/2,h/2+5);
+ function point(e){
+  let r=c.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*2,y:(e.clientY-r.top)*2};
+ }
+ c.addEventListener("pointerdown",e=>{scratching=true;c.setPointerCapture(e.pointerId);scratch(e)});
+ c.addEventListener("pointerup",()=>scratching=false);
+ c.addEventListener("pointercancel",()=>scratching=false);
+ c.addEventListener("pointermove",scratch);
+ function scratch(e){
+  if(!scratching||state.scratchDone)return;
+  let p=point(e);
+  ctx.save();ctx.globalCompositeOperation="destination-out";
+  ctx.beginPath();ctx.arc(p.x,p.y,25,0,Math.PI*2);ctx.fill();ctx.restore();
+  if(Math.random()<.14)checkScratch();
+ }
+}
+function checkScratch(){
+ const c=document.getElementById("scratchCanvas");
+ const ctx=c.getContext("2d");
+ const data=ctx.getImageData(0,0,c.width,c.height).data;
+ let clear=0,total=0;
+ for(let i=3;i<data.length;i+=4){total++;if(data[i]<100)clear++}
+ let pct=clear/total;
+ if(pct>.4&&!state.scratchDone){
+  state.scratchDone=true;save();
+  ctx.clearRect(0,0,c.width,c.height);
+  document.getElementById("scratchFeedback").textContent="Du har afsløret din præmie! ❤️";
+  confettiBurst(100);hearts();playTone(700);
+  checkChapter5();
+ }
+}
+function checkChapter5(){
+ if(state.wheelDone&&state.scratchDone)completeChapter(5);
+}
+
+/* -------------------------
+   KAPITEL 6: KUVERT & KÆRLIGHED
+------------------------- */
+const envelopes=[
+ {t:"Åbn når du savner mig",b:"Husk at jeg elsker dig, og at jeg altid glæder mig til at se dig igen. Du er aldrig længere væk end et opkald ❤️"},
+ {t:"Et lille gavekort",b:"Dette kort gælder til en valgfri forkælelseskupon x2. Du bestemmer selv hvornår! 🎁"},
+ {t:"Mit bedste minde med dig",b:"Vores dejlige middagslure og da vi grinede i badet på vores ferie. Jeg elsker de små øjeblikke med dig ❤️"}
+];
+function createEnvelopes(){
+ const container=document.getElementById("envelopes");
+ if(container.dataset.ready)return;
+ container.dataset.ready="1";
+ envelopes.forEach((v,i)=>{
+  let d=document.createElement("div");
+  d.className="envelope";
+  d.innerHTML="<strong>✉️ "+v.t+"</strong><div class='letter'>"+v.b+"</div>";
+  d.onclick=()=>openEnvelope(i,true);
+  container.appendChild(d);
+ });
+}
+function openEnvelope(i,animate=true){
+ let el=document.querySelectorAll(".envelope")[i];
+ if(!el)return;
+ el.classList.add("open");
+ if(!state.envelopes.includes(i)){
+  state.envelopes.push(i);save();
+  if(animate){confettiBurst(35);hearts();playTone(600)}
+ }
+ if(state.envelopes.length===3)completeChapter(6);
+}
+const loves=[
+ "Fordi du altid får mig til at grine, selv på en lang dag ❤️",
+ "Fordi dine kram føles som det tryggeste sted i verden.",
+ "Fordi du giver verdens allerbedste massage 💆‍♂️",
+ "Fordi jeg elsker vores middagslure og små eventyr sammen.",
+ "Fordi du bare er dig – og jeg er vild med alt ved dig ✨",
+ "Fordi selv de helt almindelige dage bliver særlige med dig.",
+ "Fordi du er den person, jeg helst vil dele mine oplevelser med.",
+ "Fordi jeg elsker at grine sammen med dig.",
+ "Fordi du gør mig glad på måder, du måske ikke selv lægger mærke til."
+];
+let loveIndex=0;
+function nextLove(){
+ const box=document.getElementById("loveBox");
+ box.style.animation="none";void box.offsetWidth;box.style.animation="fadeIn .6s";
+ box.textContent=loves[loveIndex%loves.length];loveIndex++;
+ hearts();
+}
+
+/* -------------------------
+   NEDTÆLLING
+------------------------- */
+function updateCountdown(){
+ const target=new Date("2026-12-31T00:00:00").getTime();
+ let diff=Math.max(0,target-Date.now());
+ const units=[
+  Math.floor(diff/86400000),
+  Math.floor(diff/3600000)%24,
+  Math.floor(diff/60000)%60,
+  Math.floor(diff/1000)%60
+ ];
+ ["days","hours","minutes","seconds"].forEach((id,i)=>{
+  document.getElementById(id).textContent=units[i];
+ });
+}
+
+/* -------------------------
+   KONFETTI
+------------------------- */
+let particles=[];
+const cc=document.getElementById("confetti"),cx=cc.getContext("2d");
+function resizeConfetti(){cc.width=innerWidth;cc.height=innerHeight}
+resizeConfetti();window.addEventListener("resize",resizeConfetti);
+function confettiBurst(amount=90){
+ for(let i=0;i<amount;i++){
+  particles.push({
+   x:innerWidth/2+(Math.random()-.5)*100,
+   y:innerHeight*.45,
+   vx:(Math.random()-.5)*12,
+   vy:-Math.random()*12-3,
+   size:Math.random()*7+3,
+   life:Math.random()*80+50,
+   color:["#e8c47e","#fff1d2","#b94c5b","#64a779","#ffffff"][Math.floor(Math.random()*5)],
+   rot:Math.random()*6
+  });
+ }
+}
+function animateConfetti(){
+ cx.clearRect(0,0,cc.width,cc.height);
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.19;p.vx*=.99;p.life--;
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot+=.08);
+  cx.fillStyle=p.color;cx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.65);
+  cx.restore();
+ });
+ requestAnimationFrame(animateConfetti);
+}
+animateConfetti();
+
+/* -------------------------
+   HJERTER
+------------------------- */
+function hearts(){
+ for(let i=0;i<9;i++){
+  let h=document.createElement("div");
+  h.className="float-heart";
+  h.textContent=["❤️","💕","💗","✨"][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(18+Math.random()*22)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4200);
+ }
+}
+
+/* -------------------------
+   SNE
+------------------------- */
+const snow=document.getElementById("snow"),sctx=snow.getContext("2d");
+let flakes=[];
+function resizeSnow(){
+ snow.width=innerWidth*devicePixelRatio;
+ snow.height=innerHeight*devicePixelRatio;
+ sctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+resizeSnow();window.addEventListener("resize",resizeSnow);
+for(let i=0;i<65;i++)flakes.push({
+ x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+ r:Math.random()*2.2+.5,s:Math.random()*1+.3,
+ drift:Math.random()*.6
+});
+function snowAnimation(){
+ sctx.clearRect(0,0,innerWidth,innerHeight);
+ sctx.fillStyle="rgba(255,255,255,.65)";
+ flakes.forEach(f=>{
+  sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,Math.PI*2);sctx.fill();
+  f.y+=f.s;f.x+=Math.sin(f.y*.01)*f.drift;
+  if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}
+ });
+ requestAnimationFrame(snowAnimation);
+}
+snowAnimation();
+
+/* -------------------------
+   LYDEFFEKTER
+------------------------- */
+let soundOn=false,audio;
+function toggleSound(){
+ soundOn=!soundOn;
+ document.getElementById("soundBtn").textContent=soundOn?"🔊 Lyd til":"🔇 Lyd fra";
+ if(soundOn)playTone(550);
+}
+function playTone(freq){
+ if(!soundOn)return;
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  let osc=audio.createOscillator(),gain=audio.createGain();
+  osc.connect(gain);gain.connect(audio.destination);
+  osc.frequency.value=freq;osc.type="sine";
+  gain.gain.setValueAtTime(.07,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.22);
+  osc.start();osc.stop(audio.currentTime+.23);
+ }catch(e){}
+}
+
+/* -------------------------
+   FINAL FEJRING
+------------------------- */
+function celebrate(){
+ confettiBurst(300);hearts();playTone(800);
+ setTimeout(()=>confettiBurst(200),500);
+}
+</script>
+</body>
+</html>
